@@ -416,7 +416,7 @@ function councilSummary(){ if(!curCouncil||!cur) return ""; const cn=filt.counci
   else out+=` 의원이 대표발의한 ${LAW()}안 등 의안은 ${L.size}건이고 그중 ${Pp.size}건이 본회의를 통과했습니다.`;
   const isCur=filt.term===curCouncil.default; const up=(isCur?(curCouncil.schedule||[]).filter(x=>x.start>base):[]).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,2);
   if(!isCur) out+=` 임기는 ${BY}년 ${BM}월 ${BD}일에 끝났습니다.`;
-  else if(up.length) out+=` 앞으로의 일정은 ${up.map(x=>`제${x.no}회 ${x.kind}(${kspan(x.start,x.end)}${(x.items||[]).filter(i=>!/공휴일/.test(i)).length?", "+x.items.filter(i=>!/공휴일/.test(i)).slice(0,3).join("·"):""})`).join(", ")}입니다.`;
+  else if(up.length) out+=` 앞으로의 일정은 ${up.map(x=>`제${x.no}회 ${x.kind}(${x.start.slice(0,4)!==base.slice(0,4)?x.start.slice(0,4)+"년 ":""}${kspan(x.start,x.end)}${(x.items||[]).filter(i=>!/공휴일/.test(i)).length?", "+x.items.filter(i=>!/공휴일/.test(i)).slice(0,3).join("·"):""})`).join(", ")}입니다.`;
   else out+=" 앞으로 예정된 회기는 아직 공개되지 않았습니다.";
   return out; }
 function renderCouncilSummary(){ const el=document.getElementById("pickSum"); if(el) el.innerHTML=councilSummary(); }
